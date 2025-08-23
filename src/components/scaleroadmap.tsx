@@ -125,7 +125,7 @@ const ScalingRoadmap: React.FC = () => {
           totalSteps={totalSteps}
           currentStep={currentCategory.steps[currentStep]}
           category={currentCategory}
-          title="Overall Roadmap"
+          title="Overall Mission Progress"
         />
       </div>
     </div>

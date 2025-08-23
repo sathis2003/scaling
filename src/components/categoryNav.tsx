@@ -22,7 +22,7 @@ const CategoryNav: React.FC<CategoryNavProps> = ({ categories, activeCategory, o
                   <div className="font-bold text-sm">{category.name}</div>
                   <div className="text-xs opacity-80">{category.steps.length} steps</div>
                 </div>
-                
+                               
                 {/* Active indicator */}
                 {activeCategory === category.id && (
                   <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-white rounded-full"></div>

@@ -4,6 +4,8 @@ export interface RoadmapStep {
   description: string;
   icon: string;
   substeps: string[];
+  impacts?: string[];
+  difficulties?: string[];
 }
 
 export interface Category {
@@ -28,20 +30,12 @@ export interface HeaderProps {
   title: string;
   subtitle: string;
   features: string[];
-  activeTopic?: 'Scaling' | 'salesBooster';
-  onTabChange?: (topic: 'Scaling' | 'salesBooster') => void;
 }
 
 export interface CategoryNavProps {
   categories: Category[];
   activeCategory: string;
   onCategoryClick: (categoryId: string) => void;
-}
-
-export interface ProgressOverviewProps {
-  currentStep: number;
-  totalSteps: number;
-  category: Category;
 }
 
 export interface StepCardProps {

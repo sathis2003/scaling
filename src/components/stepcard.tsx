@@ -11,6 +11,24 @@ const StepCard: React.FC<StepCardProps> = ({
   isLeft, 
   onToggleExpanded 
 }) => {
+  // const getDifficultyColor = (difficulty: string) => {
+  //   switch (difficulty) {
+  //     case 'easy': return 'text-green-600 bg-green-100';
+  //     case 'medium': return 'text-yellow-600 bg-yellow-100';
+  //     case 'hard': return 'text-red-600 bg-red-100';
+  //     default: return 'text-gray-600 bg-gray-100';
+  //   }
+  // };
+
+  // const getDifficultyIcon = (difficulty: string) => {
+  //   switch (difficulty) {
+  //     case 'easy': return <Target className="w-3 h-3" />;
+  //     case 'medium': return <TrendingUp className="w-3 h-3" />;
+  //     case 'hard': return <Zap className="w-3 h-3" />;
+  //     default: return <Target className="w-3 h-3" />;
+  //   }
+  // };
+
   return (
     <>
       {/* Desktop Layout */}
@@ -47,10 +65,10 @@ const StepCard: React.FC<StepCardProps> = ({
                     ? `bg-gradient-to-r ${category.gradient} text-white` 
                     : 'bg-gray-100 text-gray-600'
                 }`}>
-                  Step {step.id}
+                  Mission {step.id}
                 </div>
                 <div className="text-xs text-gray-500">
-                  {step.substeps.length} components
+                  {step.substeps.length} tasks
                 </div>
               </div>
             </div>
@@ -68,25 +86,39 @@ const StepCard: React.FC<StepCardProps> = ({
               <div className={`inline-flex items-center text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                 isCurrent ? 'text-blue-600' : 'text-gray-500 hover:text-gray-700'
               }`}>
-                {isExpanded ? 'Hide Components' : 'Show Components'}
+                {isExpanded ?  'Show Missions': 'Hide Missions'}
                 <ArrowDown className={`ml-2 w-3 h-3 sm:w-4 sm:h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
               </div>
             </div>
                 
             {/* Substeps - Expandable */}
-            {isExpanded && (
+            {isExpanded || (
               <div className="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-gray-200">
                 <h4 className="font-bold text-gray-800 mb-3 sm:mb-4 text-base sm:text-lg flex items-center gap-2">
                   <div className={`w-3 h-3 rounded-full bg-gradient-to-r ${category.gradient}`}></div>
-                  Key Components:
+                  Mission Tasks:
                 </h4>
                 <div className="grid gap-3 sm:gap-4">
                   {step.substeps.map((substep: string, subIndex: number) => (
-                    <div key={subIndex} className={`flex items-start gap-2 sm:gap-3 p-3 sm:p-4 rounded-xl bg-opacity-5 border border-opacity-20 border-gray-300`}>
-                      <div className={`w-5 sm:w-6 h-5 sm:h-6 rounded-full  text-gray flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5`}>
-                        {subIndex + 1}
-                      </div>
-                      <span className="text-sm sm:text-base text-black leading-relaxed">{substep}</span>
+                      <div key={subIndex} className={`flex flex-col gap-2 p-3 sm:p-4 rounded-xl bg-gray-50 border border-gray-200`}>
+                        <div className="flex items-start gap-2 sm:gap-3">
+                          <div className={`w-5 sm:w-6 h-5 sm:h-6 rounded-full bg-gradient-to-r ${category.gradient} text-white flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5`}>
+                            {subIndex + 1}
+                          </div>
+                          <span className="text-sm sm:text-base text-gray-800 leading-relaxed font-medium">{substep}</span>
+                        </div>
+                      
+                      {/* Impact and Difficulty */}
+                      {(step.impacts?.[subIndex] || step.difficulties?.[subIndex]) && (
+                        <div className="ml-7 sm:ml-9 space-y-2">
+                          {step.impacts?.[subIndex] && (
+                            <div className="flex items-start gap-2 text-xs sm:text-sm">
+                              <span className="text-green-600 font-semibold flex-shrink-0">Impact:</span>
+                              <span className="text-gray-700 leading-relaxed">{step.impacts[subIndex]}</span>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -128,10 +160,10 @@ const StepCard: React.FC<StepCardProps> = ({
                     ? `bg-gradient-to-r ${category.gradient} text-white` 
                     : 'bg-gray-100 text-gray-600'
                 }`}>
-                  Step {step.id}
+                  Mission {step.id}
                 </div>
                 <div className="text-xs text-gray-500">
-                  {step.substeps.length} items
+                  {step.substeps.length} tasks
                 </div>
               </div>
             </div>
@@ -147,21 +179,36 @@ const StepCard: React.FC<StepCardProps> = ({
               <div className={`inline-flex items-center text-xs sm:text-sm font-medium transition-colors ${
                 isCurrent ? 'text-blue-600' : 'text-gray-500'
               }`}>
-                {isExpanded ? 'Hide Components' : 'Show Components'}
+                {isExpanded ? 'Show Missions' : 'Hide Missions'}
                 <ArrowDown className={`ml-1 w-3 h-3 sm:w-4 sm:h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}`} />
               </div>
             </div>
             
-            {isExpanded && (
+            {isExpanded || (
               <div className="mt-4 pt-4 border-t border-gray-200">
-                <h4 className="font-semibold text-gray-800 mb-3 text-sm sm:text-base">Key Components:</h4>
-                <div className="space-y-2 sm:space-y-3">
+                <h4 className="font-semibold text-gray-800 mb-3 text-sm sm:text-base">Mission Tasks:</h4>
+                <div className="space-y-3">
                   {step.substeps.map((substep: string, subIndex: number) => (
-                    <div key={subIndex} className={`flex items-start gap-2 sm:gap-3 p-3 rounded-lg  bg-opacity-5`}>
-                      <div className={`w-4 sm:w-5 h-4 sm:h-5 rounded-full text-black flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5`}>
-                        {subIndex + 1}
+                    <div key={subIndex} className="flex flex-col gap-2 p-3 rounded-lg bg-gray-50">
+                      <div className="flex items-start gap-2 sm:gap-3">
+                        <div className={`w-4 sm:w-5 h-4 sm:h-5 rounded-full bg-gradient-to-r ${category.gradient} text-white flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5`}>
+                          {subIndex + 1}
+                        </div>
+                        <span className="text-xs sm:text-sm text-gray-800 leading-relaxed font-medium">{substep}</span>
                       </div>
-                      <span className="text-xs sm:text-sm text-black leading-relaxed">{substep}</span>
+                      
+                      {/* Impact and Difficulty - Mobile */}
+                      {(step.impacts?.[subIndex] || step.difficulties?.[subIndex]) && (
+                        <div className="ml-6 sm:ml-7 space-y-1">
+                          {step.impacts?.[subIndex] && (
+                            <div className="flex items-start gap-1 text-xs">
+                              <span className="text-green-600 font-semibold flex-shrink-0">Impact:</span>
+                              <span className="text-gray-600 leading-relaxed">{step.impacts[subIndex]}</span>
+                            </div>
+                          )}
+
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>
