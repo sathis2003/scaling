@@ -3,30 +3,7 @@ import type { HeaderProps } from './types';
 import logo from '../assets/logo.png';
 import { CheckCircle, Target, Users, TrendingUp, Zap, Award } from 'lucide-react';
 
-interface VideoDemoProps {
-  url: string;
-}
-
-const VideoDemo: React.FC<VideoDemoProps> = ({ url }) => (
-  <div className="max-w-3xl mx-auto my-4">
-    <div className="rounded-2xl overflow-hidden shadow-lg bg-black">
-      <video
-        src={url}
-        controls
-        className="w-full max-h-[320px] object-contain"
-        preload="metadata"
-      >
-        Your browser does not support the video tag.
-      </video>
-    </div>
-  </div>
-);
-
-const Header: React.FC<HeaderProps> = ({
-  title,
-  subtitle,
-  features
-}) => {
+const Header: React.FC<HeaderProps> = ({ title, subtitle }) => {
   const deliverySteps = [
     {
       icon: <Target className="w-8 h-8" />,
@@ -70,7 +47,7 @@ const Header: React.FC<HeaderProps> = ({
           <div className="flex justify-between items-center h-14 sm:h-16">
             {/* Logo + Brand Name - Left */}
             <div className="flex items-center space-x-2">
-              <img src={logo} alt="Logo" className="h-8 w-8 sm:h-10 sm:w-10 " />
+              <img src={logo} alt="Logo" className="h-8 w-8 sm:h-10 sm:w-10" />
               <span className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 Dream100
               </span>
@@ -141,18 +118,18 @@ const Header: React.FC<HeaderProps> = ({
                 {index < deliverySteps.length - 1 && (
                   <div className="hidden lg:block absolute top-12 left-full w-full h-0.5 bg-gradient-to-r from-gray-300 to-transparent z-0"></div>
                 )}
-                
+
                 <div className="relative bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100 z-10">
                   {/* Step Number */}
                   <div className="absolute -top-3 -left-3 w-8 h-8 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
                     {index + 1}
                   </div>
-                  
+
                   {/* Icon */}
                   <div className={`inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r ${step.color} rounded-2xl mb-4 text-white group-hover:scale-110 transition-transform duration-300`}>
                     {step.icon}
                   </div>
-                  
+
                   {/* Content */}
                   <h3 className="text-xl font-bold text-gray-900 mb-3">
                     {step.title}
@@ -186,7 +163,7 @@ const Header: React.FC<HeaderProps> = ({
                   ))}
                 </div>
               </div>
-              
+
               {/* CTA Box */}
               <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-200">
                 <div className="text-center">
